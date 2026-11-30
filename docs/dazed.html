@@ -3,80 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>Dazed / AnOther Watch Tower · Dazed</title>
+<meta name="color-scheme" content="light">
+<title>Dazed / AnOther Watch Tower · A week at Dazed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Archivo+Black&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="mast"><div class="wrap">
-  <div class="mast-top"><span class="kicker">Live monitor · public RSS</span><span class="status" id="status" role="status">Loading…</span></div>
-  <h1><a href="dazed.html" class="on" aria-current="page">Dazed</a><span class="sl">/</span><a href="another.html">AnOther</a><span class="wt">Watch Tower</span></h1>
-  <p class="site">Dazed · dazeddigital.com · articles only, galleries excluded · category taken from the article URL</p>
-</div></div>
-<div class="wrap">
-  <div id="err" hidden></div>
-  <main id="main" hidden>
-    <div class="nums" id="nums"></div>
-
-    <section aria-labelledby="h-ribbon">
-      <h2 id="h-ribbon">When Dazed publishes</h2>
-      <p class="sub">Each mark is one article, placed by publication time (UK time, hours 00 to 24) and coloured by category. The orange line marks now. Select a mark to open the article.</p>
-      <div class="legend" id="legend"></div>
-      <div id="ribbons"></div>
-      <div class="axis"><div></div><div id="axis"></div><div></div></div>
-      <p id="caption" aria-live="polite"><small>Hover or focus a mark to read the headline.</small></p>
-    </section>
-
-    <section aria-labelledby="h-daily">
-      <h2 id="h-daily">Articles per day</h2>
-      <p class="sub" id="daily-sub"></p>
-      <div class="bars" id="bars" role="img" aria-label="Stacked bar chart of articles per day by category"></div>
-      <div class="barlabels" id="barlabels"></div>
-    </section>
-
-    <section aria-labelledby="h-sections">
-      <h2 id="h-sections">Categories</h2>
-      <p class="sub">Today so far against the average of the previous seven full days.</p>
-      <table>
-        <thead><tr><th>Category</th><th class="r">Today</th><th class="r">Daily avg</th><th class="r">Share of 7 days</th></tr></thead>
-        <tbody id="sections"></tbody>
-      </table>
-    </section>
-
-    <section class="two" style="padding-top:64px">
+<body class="theme-dazed">
+<nav class="nav" aria-label="Watch Tower">
+  <div class="brand"><a href="dazed.html" class="on" aria-current="page">Dazed</a><span>/</span><a href="another.html">AnOther</a><span>Watch Tower</span></div>
+  <div class="chapters" aria-label="Chapters">
+    <a href="#rhythm" data-ch="rhythm">I Rhythm</a><a href="#mix" data-ch="mix">II Mix</a><a href="#voices" data-ch="voices">III The voices</a><a href="#words" data-ch="words">IV Words</a><a href="#contents" data-ch="contents">V Contents</a>
+  </div>
+  <span class="status" id="status" role="status">Loading…</span>
+</nav>
+<div id="err" hidden></div>
+<main id="main" hidden>
+  <header class="cover" id="top">
+    <div class="cover-in">
       <div>
-        <h2 id="left-h"></h2>
-        <p class="sub" id="left-sub"></p>
-        <ul class="list" id="authors"></ul>
+        <p class="kicker" id="kicker"></p>
+        <h1 class="cover-title">A week<em>at Dazed</em></h1>
+        <p class="standfirst" id="standfirst"></p>
+        <p class="howto">Five chapters · when, what, who, how it sounds, and every story</p>
       </div>
-      <div>
-        <h2 id="h-terms">Recurring headline terms</h2>
-        <p class="sub">Words and pairs appearing in two or more headlines, last 7 days.</p>
-        <ul class="list" id="terms"></ul>
-      </div>
-    </section>
+      <div class="cover-stats" id="cover-stats"></div>
+    </div>
+  </header>
 
-    <section aria-labelledby="h-latest">
-      <h2 id="h-latest">Latest articles</h2>
-      <p class="sub" id="latest-sub"></p>
+  <section class="chapter ch1" id="rhythm" aria-labelledby="h1">
+    <div class="opener"><div class="sticky"><span class="num" aria-hidden="true">I</span><h2 id="h1">The rhythm</h2><p class="deck">When the week happens</p><p class="note" id="note1"></p></div></div>
+    <div class="figs">
+      <figure>
+        <div class="legend" id="legend"></div>
+        <div id="ribbons"></div>
+        <div class="axis"><div></div><div id="axis"></div><div></div></div>
+        <p id="caption" aria-live="polite"><small>Hover or focus a mark to read the headline.</small></p>
+        <figcaption><b>Fig. 1</b>Every article of the last seven days, placed by the hour it went live (UK time). Colour is category. The line marks now.</figcaption>
+      </figure>
+      <figure>
+        <div class="heat" id="heat" role="img" aria-label="Heatmap of average articles by weekday and hour"></div>
+        <div class="scale"><span>Quieter</span><i></i><span>Busier</span></div>
+        <figcaption id="heat-cap"><b>Fig. 2</b></figcaption>
+      </figure>
+      <a class="next" href="#mix">Next: the mix →</a>
+    </div>
+  </section>
+
+  <section class="chapter ch2" id="mix" aria-labelledby="h2">
+    <div class="opener"><div class="sticky"><span class="num" aria-hidden="true">II</span><h2 id="h2">The mix</h2><p class="deck">What the week is made of</p><p class="note" id="note2"></p></div></div>
+    <div class="figs">
+      <figure>
+        <div class="strip" id="strip" aria-hidden="true"></div>
+        <div id="mix-rows"></div>
+        <figcaption><b>Fig. 3</b>Each category’s share of the week’s articles, with the last fourteen days drawn beside it.</figcaption>
+      </figure>
+      <figure>
+        <div class="bars" id="bars" role="img" aria-label="Stacked bars of articles per day by category"></div>
+        <div class="barlabels" id="barlabels"></div>
+        <figcaption id="daily-cap"><b>Fig. 4</b></figcaption>
+      </figure>
+      <a class="next" href="#voices">Next: the voices →</a>
+    </div>
+  </section>
+
+  <section class="chapter ch3" id="voices" aria-labelledby="h3">
+    <div class="opener"><div class="sticky"><span class="num" aria-hidden="true">III</span><h2 id="h3">The voices</h2><p class="deck" id="voices-deck"></p><p class="note" id="note3"></p></div></div>
+    <div class="figs">
+      <figure>
+        <div id="voices-list"></div>
+        <figcaption id="voices-cap"></figcaption>
+      </figure>
+      <a class="next" href="#words">Next: the words →</a>
+    </div>
+  </section>
+
+  <section class="chapter ch4" id="words" aria-labelledby="h4">
+    <div class="opener"><div class="sticky"><span class="num" aria-hidden="true">IV</span><h2 id="h4">The words</h2><p class="deck">How the week sounds</p><p class="note" id="note4"></p></div></div>
+    <div class="figs">
+      <figure>
+        <div class="words" id="wordcloud"></div>
+        <figcaption><b>Fig. 6</b>Words and pairs that recur in headlines. Size shows how often. Select one to find the stories.</figcaption>
+      </figure>
+      <a class="next" href="#contents">Next: contents →</a>
+    </div>
+  </section>
+
+  <section class="chapter ch5" id="contents" aria-labelledby="h5">
+    <div class="opener"><div class="sticky"><span class="num" aria-hidden="true">V</span><h2 id="h5">Contents</h2><p class="deck">Find a story</p><p class="note" id="note5"></p></div></div>
+    <div class="figs">
       <div class="controls">
-        <input id="q" type="search" placeholder="Search headlines, bylines, summaries, keywords" aria-label="Search articles">
+        <input id="q" type="search" placeholder="Search headlines, bylines, keywords" aria-label="Search articles">
         <select id="sec" aria-label="Filter by category"></select>
       </div>
+      <p class="sub" id="latest-sub"></p>
       <div id="latest"></div>
-    </section>
+    </div>
+  </section>
 
-    <div class="about" id="about">
+  <footer class="colophon" id="about">
+    <div class="colophon-in">
       <div>
-        <h2>About this data</h2>
-        <p>Everything here comes from the public RSS feed of dazeddigital.com, which anyone can read. The page stores headline details only: title, link, publication time, byline, category and the short summary. It holds no traffic, engagement or other private data.</p>
-        <p>The category is the first part of each article URL (for example /fashion/ becomes Fashion). Galleries are ignored. The feed lists recent articles, so the archive is built by collecting it hourly. Counts show what the feed carries.</p>
+        <h2>Colophon</h2>
+        <p>Everything on this page comes from the public RSS feed of dazeddigital.com, which anyone can read. It records headline details only: title, link, publication time, byline, category and the short summary. There is no traffic, engagement or other private data here.</p>
+        <p>A category is the first part of an article’s web address, so /fashion/ becomes Fashion. Galleries are left out. The feed lists recent articles, so the archive is built by collecting it hourly, and the counts show what the feed carries.</p>
       </div>
       <dl id="about-facts"></dl>
     </div>
-  </main>
-</div>
-<script>window.SITE={"id": "dazed", "name": "Dazed", "domain": "dazeddigital.com", "order": ["fashion", "fashion-beauty", "music", "film-tv", "beauty", "art-photography", "life-culture", "artsandculture", "design-living", "another-man", "culture"]};</script>
+  </footer>
+</main>
+<script>window.SITE={"id": "dazed", "name": "Dazed", "domain": "dazeddigital.com", "order": ["fashion", "fashion-beauty", "music", "film-tv", "beauty", "art-photography", "life-culture", "artsandculture", "design-living", "another-man", "culture"], "voices": "The voices", "voicesL": "the voices"};</script>
 <script src="app.js"></script>
 </body>
 </html>
