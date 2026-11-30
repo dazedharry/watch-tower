@@ -1,7 +1,8 @@
 (function(){
 "use strict";
 const SITE=window.SITE;
-const TZ="Europe/London";
+const TZ=SITE.tz||"Europe/London";
+const TZL=SITE.tzLabel||"UK time";
 const partsFmt=new Intl.DateTimeFormat("en-GB",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 function ukParts(date){const o={};partsFmt.formatToParts(date).forEach(p=>{o[p.type]=p.value});return {day:`${o.year}-${o.month}-${o.day}`,hour:+o.hour,min:+o.minute};}
 const dayLabelFmt=new Intl.DateTimeFormat("en-GB",{timeZone:TZ,weekday:"short",day:"numeric",month:"short"});
@@ -42,7 +43,8 @@ function enrich(raw){
     const d=new Date(s.published),p=ukParts(d);
     const label=s.category_label||s.category||"Other";
     SLUG_OF[label]=s.category||label.toLowerCase();
-    return Object.assign({},s,{date:d,day:p.day,hourF:p.hour+p.min/60,section:label});
+    const authorList=(s.authors&&s.authors.length)?s.authors:(s.author?[s.author]:[]);
+    return Object.assign({},s,{date:d,day:p.day,hourF:p.hour+p.min/60,section:label,authorList});
   });
 }
 
@@ -51,7 +53,7 @@ function render(){
   const pn=ukParts(now),nowHourF=pn.hour+pn.min/60;
   const gen=new Date(DATA.generated_at),ageH=(now-gen)/36e5;
   const st=$("status");
-  st.textContent=`Archive updated ${dateTimeFmt.format(gen)} UK time · ${ALL.length} articles stored`;
+  st.textContent=`Archive updated ${dateTimeFmt.format(gen)} ${TZL} · ${ALL.length} articles stored`;
   st.className="status"+(ageH>8?" stale":"");
   if(ageH>8)st.textContent+=` · No update for ${Math.floor(ageH)} hours, check the workflow`;
 
@@ -70,8 +72,8 @@ function render(){
   const avg=prev7.length?prev7.reduce((a,d)=>a+(byDay[d]||[]).length,0)/prev7.length:null;
   const hours=Array(24).fill(0);prev7.forEach(d=>(byDay[d]||[]).forEach(s=>{hours[Math.floor(s.hourF)]++;}));
   const peak=hours.indexOf(Math.max(...hours));
-  const bylinesToday=new Set((byDay[today]||[]).map(s=>s.author).filter(Boolean)).size;
-  const hasAuthors=ALL.some(s=>s.author);
+  const bylinesToday=new Set((byDay[today]||[]).flatMap(s=>s.authorList)).size;
+  const hasAuthors=ALL.some(s=>s.authorList.length);
   const nums=$("nums");clear(nums);
   const cells=[[todayN,"articles today so far"],[avg==null?"–":avg.toFixed(avg<10?1:0),`average per day, last ${prev7.length||0} full days`],[total7?`${String(peak).padStart(2,"0")}:00`:"–","busiest hour of the day"]];
   if(hasAuthors)cells.push([bylinesToday,"bylines active today"]);
@@ -90,11 +92,11 @@ function render(){
       const show=()=>{const cap=$("caption");clear(cap);cap.append(h("strong",{text:s.title}),h("br"),h("small",{text:`${timeFmt.format(s.date)} · ${s.section}${s.author?" · "+s.author:""}`}));};
       a.addEventListener("mouseenter",show);a.addEventListener("focus",show);track.append(a);
     });
-    if(i===0)track.append(h("div",{style:`position:absolute;left:${(nowHourF/24*100).toFixed(2)}%;top:0;bottom:0;width:2px;background:var(--fg)`,"aria-hidden":"true"}));
+    if(i===0)track.append(h("div",{class:"now",style:`left:${(nowHourF/24*100).toFixed(2)}%`,"aria-hidden":"true"}));
     ribbons.append(h("div",{class:"ribbon-row"},h("div",{class:"d",text:i===0?"Today":dayLabel(d)}),track,h("div",{class:"n",text:String(list.length)})));
   });
   const axis=$("axis");clear(axis);
-  [0,6,12,18,24].forEach(hr=>axis.append(h("span",{style:`left:${hr/24*100}%`,text:String(hr).padStart(2,"0")+":00"})));
+  [0,6,12,18,24].forEach(hr=>axis.append(h("span",{style:`left:${hr/24*100}%`,text:String(hr).padStart(2,"0")})));
 
   // daily bars, last 14 days
   const dayList=[];for(let i=13;i>=0;i--)dayList.push(shiftDay(today,-i));
@@ -107,9 +109,9 @@ function render(){
     byVol.forEach(c=>{if(counts[c])col.append(h("div",{style:`height:${(counts[c]/max*180).toFixed(1)}px;background:${colourOf(c)}`,title:`${c}: ${counts[c]}`}));});
     col.append(h("span",{class:"tot",text:list.length?String(list.length):""}));
     bars.append(col);
-    bl.append(h("span",{text:d===today?"Today":dayLabel(d).split(" ")[0]+" "+d.slice(8)}));
+    bl.append(h("span",{style:d===today?"font-weight:800;color:var(--fg)":"",text:String(+d.slice(8))}));
   });
-  $("daily-sub").textContent=`Last 14 days. The archive starts ${dayLabel(earliest)}, so earlier days stay blank. Today is incomplete.`;
+  $("daily-sub").textContent=`${dayLabel(dayList[0])} to today. The archive starts ${dayLabel(earliest)}, so earlier days stay blank. Today is incomplete.`;
 
   // categories table
   const tb=$("sections");clear(tb);
@@ -124,7 +126,7 @@ function render(){
   let entries;
   if(hasAuthors){
     left.textContent="Most published bylines";leftSub.textContent="Last 7 days. Select a name to filter the article list.";
-    const ac={};pool.forEach(s=>{if(s.author)ac[s.author]=(ac[s.author]||0)+1;});
+    const ac={};pool.forEach(s=>s.authorList.forEach(a=>{ac[a]=(ac[a]||0)+1;}));
     entries=Object.entries(ac);
   }else{
     left.textContent="Most used feed keywords";leftSub.textContent="Last 7 days. This feed carries no bylines, so keywords stand in. Select one to filter the article list.";
@@ -151,6 +153,15 @@ function render(){
   sel.append(h("option",{value:"",text:"All categories"}));
   byVol.forEach(c=>sel.append(h("option",{value:c,text:c})));sel.value=keep;
   applyFilters();
+  renderAbout(earliest,gen);
+}
+
+function renderAbout(earliest,gen){
+  const dl=$("about-facts");if(!dl)return;clear(dl);
+  const feeds=(DATA.feeds&&DATA.feeds.length)?DATA.feeds:[];
+  const fe=h("dd");feeds.forEach((u,i)=>{if(i)fe.append(", ");fe.append(h("a",{href:safeHref(u),target:"_blank",rel:"noopener",text:u.replace(/^https?:\/\//,"")}));});
+  [["Source",fe],["Collected","Automatically, about every hour"],["Archive",`${ALL.length} articles since ${dayLabel(earliest)}`],["Last update",dateTimeFmt.format(gen)+" "+TZL],["Times",TZL+" throughout"]]
+   .forEach(([k,v])=>{dl.append(h("dt",{text:k}));dl.append(typeof v==="string"?h("dd",{text:v}):v);});
 }
 
 function fillList(ul,entries,onPick){

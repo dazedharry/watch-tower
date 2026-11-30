@@ -3,35 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Dazed / AnOther Watch Tower · Dazed</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="mast"><div class="wrap">
+  <div class="mast-top"><span class="kicker">Live monitor · public RSS</span><span class="status" id="status" role="status">Loading…</span></div>
+  <h1><a href="dazed.html" class="on" aria-current="page">Dazed</a><span class="sl">/</span><a href="another.html">AnOther</a><span class="wt">Watch Tower</span></h1>
+  <p class="site">Dazed · dazeddigital.com · articles only, galleries excluded · category taken from the article URL</p>
+</div></div>
 <div class="wrap">
-  <header>
-    <div>
-      <h1><a href="dazed.html" class="on" aria-current="page">Dazed</a> / <a href="another.html">AnOther</a> Watch Tower</h1>
-      <p class="site">Dazed · dazeddigital.com · articles only, galleries excluded · category taken from the article URL</p>
-    </div>
-    <div class="status" id="status" role="status">Loading…</div>
-  </header>
   <div id="err" hidden></div>
   <main id="main" hidden>
     <div class="nums" id="nums"></div>
+
     <section aria-labelledby="h-ribbon">
       <h2 id="h-ribbon">When Dazed publishes</h2>
-      <p class="sub">Each mark is one article, placed by publication time (UK time) and coloured by category. Select a mark to open it.</p>
+      <p class="sub">Each mark is one article, placed by publication time (UK time, hours 00 to 24) and coloured by category. The orange line marks now. Select a mark to open the article.</p>
       <div class="legend" id="legend"></div>
       <div id="ribbons"></div>
       <div class="axis"><div></div><div id="axis"></div><div></div></div>
       <p id="caption" aria-live="polite"><small>Hover or focus a mark to read the headline.</small></p>
     </section>
+
     <section aria-labelledby="h-daily">
       <h2 id="h-daily">Articles per day</h2>
       <p class="sub" id="daily-sub"></p>
       <div class="bars" id="bars" role="img" aria-label="Stacked bar chart of articles per day by category"></div>
       <div class="barlabels" id="barlabels"></div>
     </section>
+
     <section aria-labelledby="h-sections">
       <h2 id="h-sections">Categories</h2>
       <p class="sub">Today so far against the average of the previous seven full days.</p>
@@ -40,7 +42,8 @@
         <tbody id="sections"></tbody>
       </table>
     </section>
-    <section class="two">
+
+    <section class="two" style="padding-top:64px">
       <div>
         <h2 id="left-h"></h2>
         <p class="sub" id="left-sub"></p>
@@ -52,6 +55,7 @@
         <ul class="list" id="terms"></ul>
       </div>
     </section>
+
     <section aria-labelledby="h-latest">
       <h2 id="h-latest">Latest articles</h2>
       <p class="sub" id="latest-sub"></p>
@@ -61,9 +65,18 @@
       </div>
       <div id="latest"></div>
     </section>
+
+    <div class="about" id="about">
+      <div>
+        <h2>About this data</h2>
+        <p>Everything here comes from the public RSS feed of dazeddigital.com, which anyone can read. The page stores headline details only: title, link, publication time, byline, category and the short summary. It holds no traffic, engagement or other private data.</p>
+        <p>The category is the first part of each article URL (for example /fashion/ becomes Fashion). Galleries are ignored. The feed lists recent articles, so the archive is built by collecting it hourly. Counts show what the feed carries.</p>
+      </div>
+      <dl id="about-facts"></dl>
+    </div>
   </main>
 </div>
-<script>window.SITE={"id": "dazed", "name": "Dazed", "domain": "dazeddigital.com", "order": ["fashion", "music", "film-tv", "beauty", "life-culture", "art-photography", "artsandculture"]};</script>
+<script>window.SITE={"id": "dazed", "name": "Dazed", "domain": "dazeddigital.com", "order": ["fashion", "fashion-beauty", "music", "film-tv", "beauty", "art-photography", "life-culture", "artsandculture", "design-living", "another-man", "culture"]};</script>
 <script src="app.js"></script>
 </body>
 </html>
